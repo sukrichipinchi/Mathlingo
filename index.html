@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MathLingo - Year 9 Practice</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f0f8ff;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      background: #4CAF50;
+      color: white;
+      padding: 20px;
+      margin: 0;
+    }
+    .tree {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+    }
+    .unit {
+      width: 200px;
+      height: 120px;
+      background: white;
+      border-radius: 12px;
+      margin: 15px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    .unit:hover {
+      transform: scale(1.05);
+      background: #d9fdd3;
+    }
+    #quiz {
+      display: none;
+      padding: 20px;
+    }
+    .question {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+    .option {
+      display: block;
+      background: #fff;
+      border: 2px solid #4CAF50;
+      border-radius: 8px;
+      margin: 10px auto;
+      padding: 10px;
+      width: 200px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .option:hover {
+      background: #c8f7c5;
+    }
+    #feedback {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    #back {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📘 MathLingo - Year 9 Practice</h1>
+
+  <div class="tree" id="tree">
+    <div class="unit" onclick="startQuiz('algebra')">Algebra Basics</div>
+    <div class="unit" onclick="startQuiz('equations')">Equations</div>
+    <div class="unit" onclick="startQuiz('geometry')">Geometry</div>
+    <div class="unit" onclick="startQuiz('trigonometry')">Trigonometry</div>
+    <div class="unit" onclick="startQuiz('fractions')">Fractions & Percentages</div>
+  </div>
+
+  <div id="quiz">
+    <div class="question" id="question"></div>
+    <div id="options"></div>
+    <div id="feedback"></div>
+    <button id="back" onclick="goBack()">⬅ Back</button>
+  </div>
+
+  <script>
+    const quizzes = {
+      algebra: [
+        {
+          q: "Simplify: 3x + 5x",
+          options: ["8x", "15x", "2x", "3x^2"],
+          answer: "8x"
+        },
+        {
+          q: "Factorize: x² + 5x",
+          options: ["x(x+5)", "(x+1)(x+5)", "x²+5", "5(x+1)"],
+          answer: "x(x+5)"
+        }
+      ],
+      equations: [
+        {
+          q: "Solve: 2x + 3 = 7",
+          options: ["x=2", "x=5", "x=7", "x=10"],
+          answer: "x=2"
+        },
+        {
+          q: "Solve: 5x = 20",
+          options: ["x=25", "x=5", "x=4", "x=15"],
+          answer: "x=4"
+        }
+      ],
+      geometry: [
+        {
+          q: "Sum of angles in a triangle?",
+          options: ["90°", "180°", "360°", "270°"],
+          answer: "180°"
+        },
+        {
+          q: "Area of a rectangle 5cm × 8cm?",
+          options: ["13cm²", "40cm²", "25cm²", "80cm²"],
+          answer: "40cm²"
+        }
+      ],
+      trigonometry: [
+        {
+          q: "In a right triangle, sin(θ) = ?",
+          options: ["adj/hyp", "opp/hyp", "opp/adj", "1/cosθ"],
+          answer: "opp/hyp"
+        },
+        {
+          q: "If cos(θ)=4/5, then hypotenuse?",
+          options: ["3", "4", "5", "6"],
+          answer: "5"
+        }
+      ],
+      fractions: [
+        {
+          q: "Simplify: 12/16",
+          options: ["3/4", "6/8", "1/2", "4/5"],
+          answer: "3/4"
+        },
+        {
+          q: "25% of 80?",
+          options: ["15", "25", "20", "30"],
+          answer: "20"
+        }
+      ]
+    };
+
+    let currentQuiz = [];
+    let currentQuestion = 0;
+
+    function startQuiz(topic) {
+      currentQuiz = quizzes[topic];
+      currentQuestion = 0;
+      document.getElementById('tree').style.display = 'none';
+      document.getElementById('quiz').style.display = 'block';
+      showQuestion();
+    }
+
+    function showQuestion() {
+      let q = currentQuiz[currentQuestion];
+      document.getElementById('question').textContent = q.q;
+      let optionsHTML = "";
+      q.options.forEach(opt => {
+        optionsHTML += `<div class="option" onclick="checkAnswer('${opt}')">${opt}</div>`;
+      });
+      document.getElementById('options').innerHTML = optionsHTML;
+      document.getElementById('feedback').textContent = "";
+    }
+
+    function checkAnswer(answer) {
+      let correct = currentQuiz[currentQuestion].answer;
+      if (answer === correct) {
+        document.getElementById('feedback').textContent = "✅ Correct!";
+        currentQuestion++;
+        if (currentQuestion < currentQuiz.length) {
+          setTimeout(showQuestion, 1000);
+        } else {
+          document.getElementById('feedback').textContent = "🎉 Well done! You finished this unit.";
+        }
+      } else {
+        document.getElementById('feedback').textContent = "❌ Try again!";
+      }
+    }
+
+    function goBack() {
+      document.getElementById('quiz').style.display = 'none';
+      document.getElementById('tree').style.display = 'flex';
+    }
+  </script>
+</body>
+</html>
